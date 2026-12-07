@@ -5,7 +5,7 @@ File copy utility in C++ with a 40-character terminal progress bar.
 ## Usage
 
 ~~~fish
-g++ -O2 -Wall -Wextra src/main.cpp -o magi-progress_bar
+g++ -O2 -Wall -Wextra main.cpp -o magi-progress_bar
 ./magi-progress_bar <source> <destination>
 ~~~
 
