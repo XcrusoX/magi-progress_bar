@@ -1,16 +1,25 @@
 # magi-progress_bar
 
-File copy utility in C++ with a 40-character terminal progress bar.
+Binary file copy utility in C++ with a 40-character terminal progress bar.
 
 ## Usage
 
-~~~fish
-g++ -O2 -Wall -Wextra main.cpp -o magi-progress_bar
+```bash
+make
+make test
 ./magi-progress_bar <source> <destination>
-~~~
+```
+
+## Build
+
+```bash
+git clone https://github.com/XcrusoX/magi-progress_bar.git
+cd magi-progress_bar
+make
+```
 
 ## Behavior
 
-- Opens the source file in binary mode at EOF to get total byte size, then seeks back to the start.
-- Copies data in 8192-byte chunks using \`ifstream::read\` and \`ofstream::write\`.
-- Redraws a 40-char ASCII progress bar and percentage in-place on \`stdout\`.
+- Reads the source file size, then copies in 8 KiB chunks with `std::ifstream` and `std::ofstream`.
+- Handles empty (`0`-byte) files safely and verifies write status.
+- Redraws a 40-character ASCII progress bar and completion percentage on `stdout`.
